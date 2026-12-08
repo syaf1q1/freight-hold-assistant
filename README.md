@@ -65,8 +65,8 @@ answers are often wrong or late.
 - Webhook mode for Telegram (long polling is used).
 
 ## Demo video
-
-**[Watch the demo video (2 min 28 s, 720p, no sound)](docs/demo.mp4)**. If it does not play in the browser,
+https://github.com/user-attachments/assets/265be4a3-c417-4dce-843a-b6885bb642cb
+If it does not play in the browser,
 download it with the "Download raw file" button on that page.
 
 It shows a customer message on Telegram, the fixed reply to an unlinked chat, the ticket queue, a drafted reply
