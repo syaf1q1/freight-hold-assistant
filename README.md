@@ -65,9 +65,8 @@ answers are often wrong or late.
 - Webhook mode for Telegram (long polling is used).
 
 ## Demo video
+
 https://github.com/user-attachments/assets/265be4a3-c417-4dce-843a-b6885bb642cb
-If it does not play in the browser,
-download it with the "Download raw file" button on that page.
 
 It shows a customer message on Telegram, the fixed reply to an unlinked chat, the ticket queue, a drafted reply
 with its sources, a citation opening the procedure at the cited page, the hard case with no draft, approval,
