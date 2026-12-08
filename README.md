@@ -66,8 +66,13 @@ answers are often wrong or late.
 
 ## Demo video
 
-> **To add:** the demo video link goes here, on its own line, so it plays on the repository page. The shot list
-> is in [docs/video_script.md](docs/video_script.md).
+**[Watch the demo video (2 min 28 s, 720p, no sound)](docs/demo.mp4)**. If it does not play in the browser,
+download it with the "Download raw file" button on that page.
+
+It shows a customer message on Telegram, the fixed reply to an unlinked chat, the ticket queue, a drafted reply
+with its sources, a citation opening the procedure at the cited page, the hard case with no draft, approval,
+the staff assistant, a reminder email and the audit log. All data in it is test data; the shot list is in
+[docs/video_script.md](docs/video_script.md).
 
 ## Architecture
 
