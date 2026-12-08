@@ -1,0 +1,23 @@
+{
+ "about": "Held-out procedure questions (step 11), written 8 Dec 2026 after the RAG cut-offs (0.40 cosine, 6.0 BM25) and the glossary were fixed; never used to tune them. Phrased the way staff type (short, Manglish, Malay). doc null = off-topic, the answer must be 'no matching procedure'.",
+ "questions": [
+  {"id": "H01", "q": "customs want product catalogue for tariff code, what else to ask customer", "doc": "SOP-IMP-01", "sections": ["4.1", "4.2", "4.3", "4.4", "3.2"]},
+  {"id": "H02", "q": "CIF lower than customs reference price, which docs prove the value?", "doc": "SOP-IMP-02", "sections": ["4.1", "4.2", "4.3", "4.4", "3.1", "3.2"]},
+  {"id": "H03", "q": "who must attend when container selected for inspection by customs", "doc": "SOP-IMP-03", "sections": ["3.1", "3.2", "3.3", "3.4", "3.5"]},
+  {"id": "H04", "q": "SIRIM approval still pending, cargo already discharged, what do we do", "doc": "SOP-IMP-04", "sections": ["3.1", "3.2", "3.3", "3.4", "3.5"]},
+  {"id": "H05", "q": "shipper never paid ocean freight so carrier refuse DO, who pays the demurrage", "doc": "SOP-IMP-06", "sections": ["5.1", "3.1", "3.2"], "also": ["POL-01"]},
+  {"id": "H06", "q": "how many days free time for Pelican Shipping 40ft", "doc": "TAR-01", "sections": ["2"]},
+  {"id": "H07", "q": "VGM not received before cut-off, steps?", "doc": "SOP-EXP-01", "sections": ["4.1", "4.2", "4.3"]},
+  {"id": "H08", "q": "can I tell the customer we will waive the demurrage?", "doc": "POL-02", "sections": ["3.1", "3.2", "3.3", "3.4"], "also": ["POL-01"]},
+  {"id": "H09", "q": "who approves a D&D waiver and up to what amount", "doc": "POL-01", "sections": ["4.1", "4.2", "4.3"]},
+  {"id": "H10", "q": "no empty box at depot for our export, what to do", "doc": "SOP-EXP-03", "sections": ["4.1", "4.2", "4.3"]},
+  {"id": "H11", "q": "kastam tahan kontena sebab duti belum bayar, apa perlu buat", "doc": "SOP-IMP-05", "sections": ["3.1", "3.2", "3.3", "3.4"], "malay": true},
+  {"id": "H12", "q": "lori tak ada minggu ni, siapa tanggung caj demurrage", "doc": "SOP-IMP-09", "sections": ["6.1", "6.2", "4.1", "4.2", "4.3"], "malay": true},
+  {"id": "H13", "q": "permit eksport MPOB belum lulus, kontena tak boleh gate in", "doc": "SOP-EXP-02", "sections": ["4.1", "4.2", "4.3"], "malay": true},
+  {"id": "H14", "q": "dokumen mana wajib untuk setiap import", "doc": "GDE-01", "sections": ["1.1", "1.2"], "malay": true},
+  {"id": "H15", "q": "how to apply for annual leave", "doc": null},
+  {"id": "H16", "q": "what is the wifi password in the Port Klang office", "doc": null},
+  {"id": "H17", "q": "airfreight dangerous goods packing rules for lithium batteries", "doc": null},
+  {"id": "H18", "q": "boleh saya claim mileage untuk pergi pelabuhan?", "doc": null, "malay": true}
+ ]
+}

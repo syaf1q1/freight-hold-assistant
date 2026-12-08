@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Tickets{% endblock %}{% block body %}
+<h2>Tickets</h2>
+<p>{% for v, label in [('pending','Waiting for approval'),('open','All open'),('overdue','Overdue'),('all','All')] %}
+ {% if v == view %}<strong>{{ label }}</strong>{% else %}<a href="{{ url_for('web.tickets', view=v) }}">{{ label }}</a>{% endif %}{% if not loop.last %} &middot; {% endif %}{% endfor %}</p>
+{% if me.role == 'ops' %}<p class="muted">You see unassigned tickets and tickets assigned to you.</p>{% endif %}
+<table><tr><th>#</th><th>Received</th><th>Status</th><th>Jobs</th><th>Topic</th><th>Reason</th><th>Assigned</th></tr>
+{% for t in rows %}<tr>
+<td><a href="{{ url_for('web.ticket', tid=t.id) }}">{{ t.id }}</a></td><td>{{ t.received_at[:16].replace('T',' ') }}</td>
+<td><span class="badge {{ 'warn' if t.status=='Manual reply needed' else ('ok' if t.status=='Sent' else '') }}">{{ t.status }}</span>{% if t.overdue %} <span class="badge bad">overdue</span>{% endif %}</td>
+<td>{{ t.jobs|join(', ') or '-' }}</td><td>{{ t.intent or '' }}</td><td>{{ t.reason or '' }}</td><td>{{ t.assigned_to or '-' }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No tickets.</td></tr>{% endfor %}</table>
+{% endblock %}

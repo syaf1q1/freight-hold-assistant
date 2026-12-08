@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Audit log{% endblock %}{% block body %}
+<h2>Audit log</h2>
+{% if me.role == 'supervisor' %}<div class="card"><h3>Who approved what</h3><table><tr><th>Ticket</th><th>Status</th><th>Decided by</th><th>When</th><th>Edited</th><th>Jobs</th></tr>
+{% for t in decisions %}<tr><td><a href="{{ url_for('web.ticket', tid=t.id) }}">{{ t.id }}</a></td><td>{{ t.status }}</td><td>{{ t.decided_by }}</td><td>{{ t.decided_at.replace('T',' ') }}</td><td>{{ 'yes' if t.edited else 'no' }}</td><td>{{ t.jobs|join(', ') }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">None yet.</td></tr>{% endfor %}</table></div>{% endif %}
+<p class="muted">Append-only. The most recent 500 entries{% if me.role == 'supervisor' %} for tickets{% endif %}.</p>
+<table><tr><th>When</th><th>Who</th><th>Role</th><th>Action</th><th>Target</th><th>Detail</th></tr>
+{% for r in rows %}<tr><td>{{ r.at.replace('T',' ') }}</td><td>{{ r.who }}</td><td>{{ r.role }}</td><td>{{ r.action }}</td><td>{{ r.target }}</td><td>{{ r.detail }}</td></tr>{% endfor %}</table>
+{% endblock %}

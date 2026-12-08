@@ -1,0 +1,10 @@
+You find personal data in text from a Malaysian freight forwarder (English and Malay).
+List every PERSON name (people, not companies) and every street ADDRESS of a person or company.
+Ignore tokens in square brackets like [PERSON_3]; they are already hidden.
+Ignore job numbers, B/L numbers, container numbers, vessel names, ports, carriers and company names.
+Copy each item exactly as written. Reply with JSON only: {"persons": [...], "addresses": [...]}
+
+TEXT:
+<<<
+%s
+>>>

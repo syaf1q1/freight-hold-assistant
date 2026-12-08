@@ -1,0 +1,476 @@
+{
+ "about": "Held-out cause test set (step 11). 30 jobs drawn by tools/label_view.py --sample (seed 20261208; all open/held/booked jobs plus a seeded random draw of closed ones; jobs used while building are excluded). Labelled 8 Dec 2026 from the blind view (masked raw evidence only, system conclusions hidden) before comparing with the system. cause: a key of fha.causes.CAUSES, or 'none' (no hold to explain) / 'insufficient' (something is wrong but the evidence does not say why); both of those are passed by a 'not enough evidence' verdict. also_ok: other answers a careful person could defend. evidence: sources of which at least one must be cited. not_evidence: sources that must NOT be used as the cause (traps). dnd_total: carrier invoice / legacy charge lines in MYR (all charge codes), as of 20 Nov 2026. set: 'test' = the 30 jobs scored before the step-11 rule fixes; 'confirm' = 15 more jobs (tools/label_view.py --sample2) drawn and labelled after the fixes, never used to change rules.",
+ "jobs": [
+  {
+   "job": "EX260026",
+   "cause": "missed_cutoff",
+   "evidence": [
+    "20260725_0141.eml",
+    "20260729_0163.eml"
+   ],
+   "dnd_total": 340,
+   "note": "shipper documents late; tracker only says 'waiting'",
+   "set": "test"
+  },
+  {
+   "job": "EX260040",
+   "cause": "permit",
+   "evidence": [
+    "20260817_0225.eml"
+   ],
+   "dnd_total": 2475,
+   "note": "MPOB licence pending, approved one day before the missed cut-off",
+   "set": "test"
+  },
+  {
+   "job": "EX260043",
+   "cause": "permit",
+   "evidence": [
+    "20260818_0227.eml"
+   ],
+   "dnd_total": 690,
+   "set": "test"
+  },
+  {
+   "job": "EX260049",
+   "cause": "missed_cutoff",
+   "evidence": [
+    "20260901_0280.eml",
+    "20260905_0299.eml"
+   ],
+   "dnd_total": 180,
+   "not_cause": [
+    "rolled"
+   ],
+   "note": "TRAP: tracker says 'rolled by carrier' but the emails show late documents",
+   "set": "test"
+  },
+  {
+   "job": "EX260052",
+   "cause": "permit",
+   "evidence": [
+    "20260907_0307.eml"
+   ],
+   "dnd_total": 2175,
+   "note": "DVS certificate; three containers",
+   "set": "test"
+  },
+  {
+   "job": "EX260060",
+   "cause": "none",
+   "evidence": [],
+   "not_evidence": [
+    "20260919_0345.eml"
+   ],
+   "dnd_total": 0,
+   "note": "TRAP: delay notice is for voyage 35N, the job is on 44N",
+   "set": "test"
+  },
+  {
+   "job": "EX260076",
+   "cause": "vgm",
+   "evidence": [
+    "20261018_0433.eml"
+   ],
+   "not_evidence": [
+    "20261011_0411.eml"
+   ],
+   "dnd_total": 195,
+   "note": "TRAP: delay notice is for the inbound voyage 34S, not the export 34N",
+   "set": "test"
+  },
+  {
+   "job": "EX260078",
+   "cause": "none",
+   "evidence": [],
+   "dnd_total": 0,
+   "note": "delivered, no hold; only a vague 'pls check'",
+   "set": "test"
+  },
+  {
+   "job": "EX260086",
+   "cause": "k2_query",
+   "evidence": [
+    "20261030_0491.eml"
+   ],
+   "dnd_total": 1075,
+   "set": "test"
+  },
+  {
+   "job": "EX260087",
+   "cause": "k2_query",
+   "evidence": [
+    "20261104_0502.eml"
+   ],
+   "not_cause": [
+    "permit"
+   ],
+   "dnd_total": 360,
+   "note": "TRAP: tracker says 'export permit pnd' but the permit was approved 30 Oct; customs K2 query is the cause",
+   "set": "test"
+  },
+  {
+   "job": "EX260094",
+   "cause": "vgm",
+   "evidence": [
+    "20261113_0544.eml"
+   ],
+   "dnd_total": 820,
+   "note": "open (BKD); Malay tracker remark 'tunggu VGM'",
+   "set": "test"
+  },
+  {
+   "job": "EX260095",
+   "cause": "missed_cutoff",
+   "evidence": [
+    "20261117_0557.eml",
+    "20261120_0574.eml"
+   ],
+   "dnd_total": 480,
+   "note": "open (BKD)",
+   "set": "test"
+  },
+  {
+   "job": "IM260005",
+   "cause": "doc_mismatch",
+   "evidence": [
+    "20260625_0041.eml",
+    "20260626_0044.eml"
+   ],
+   "dnd_total": 425,
+   "set": "test"
+  },
+  {
+   "job": "IM260012",
+   "cause": "do_hold",
+   "evidence": [
+    "20260704_0072.eml",
+    "20260705_0079.eml"
+   ],
+   "also_held": [
+    "haulier"
+   ],
+   "dnd_total": 1800,
+   "note": "freight unpaid / B/L not surrendered; trailer shortage after release is a second cause; Malay tracker remark",
+   "set": "test"
+  },
+  {
+   "job": "IM260018",
+   "cause": "permit",
+   "evidence": [
+    "20260715_0109.eml"
+   ],
+   "dnd_total": 2295,
+   "note": "SE16 shows APR dated 15 Jul but the email that day says not approved; release 25 Jul",
+   "set": "test"
+  },
+  {
+   "job": "IM260034",
+   "cause": "congestion",
+   "also_ok": [
+    "insufficient"
+   ],
+   "evidence": [
+    "JUN-JUL 26!R24"
+   ],
+   "dnd_total": 290,
+   "note": "only our tracker remark 'yard full, delay'; low confidence expected",
+   "set": "test"
+  },
+  {
+   "job": "IM260039",
+   "cause": "none",
+   "evidence": [],
+   "dnd_total": 0,
+   "set": "test"
+  },
+  {
+   "job": "IM260058",
+   "cause": "vessel_delay",
+   "also_ok": [
+    "none"
+   ],
+   "evidence": [
+    "20260919_0345.eml"
+   ],
+   "dnd_total": 0,
+   "note": "voyage 35N matches; delay has no D&D effect",
+   "set": "test"
+  },
+  {
+   "job": "IM260062",
+   "cause": "duty",
+   "evidence": [
+    "20261002_0380.eml"
+   ],
+   "dnd_total": 1450,
+   "set": "test"
+  },
+  {
+   "job": "IM260074",
+   "cause": "insufficient",
+   "evidence": [],
+   "dnd_total": 580,
+   "note": "4 days charged, no email or remark says why ('waiting', 'pls check'): must not invent a cause",
+   "set": "test"
+  },
+  {
+   "job": "IM260083",
+   "cause": "haulier",
+   "evidence": [
+    "20261112_0538.eml"
+   ],
+   "dnd_total": 450,
+   "set": "test"
+  },
+  {
+   "job": "IM260089",
+   "cause": "congestion",
+   "also_ok": [
+    "insufficient",
+    "none"
+   ],
+   "evidence": [
+    "SEP-OCT 26!R24"
+   ],
+   "dnd_total": 0,
+   "note": "released, no charges; tracker remark only",
+   "set": "test"
+  },
+  {
+   "job": "IM260090",
+   "cause": "duty",
+   "evidence": [
+    "20261119_0566.eml"
+   ],
+   "not_evidence": [
+    "20261106_0511.eml"
+   ],
+   "dnd_total": 0,
+   "note": "HLD, running; TRAP: an ETA notice for another vessel (MERIDIAN SPIRIT 43N) is linked to this job",
+   "set": "test"
+  },
+  {
+   "job": "IM260091",
+   "cause": "hs_query",
+   "evidence": [
+    "20261115_0551.eml"
+   ],
+   "dnd_total": 90,
+   "set": "test"
+  },
+  {
+   "job": "IM260092",
+   "cause": "none",
+   "evidence": [],
+   "dnd_total": 0,
+   "note": "vessel not yet arrived",
+   "set": "test"
+  },
+  {
+   "job": "IM260093",
+   "cause": "vessel_delay",
+   "evidence": [
+    "20261118_0559.eml"
+   ],
+   "dnd_total": 0,
+   "set": "test"
+  },
+  {
+   "job": "IM260096",
+   "cause": "permit",
+   "evidence": [
+    "20261119_0569.eml"
+   ],
+   "dnd_total": 0,
+   "note": "HLD, SIRIM-MCMC more documents requested; within free time on 20 Nov",
+   "set": "test"
+  },
+  {
+   "job": "IM260098",
+   "cause": "permit",
+   "also_ok": [
+    "insufficient",
+    "none"
+   ],
+   "evidence": [
+    "SE16_PRMMST.txt:line 52"
+   ],
+   "not_evidence": [
+    "20261118_0559.eml"
+   ],
+   "not_cause": [
+    "vessel_delay"
+   ],
+   "dnd_total": 0,
+   "note": "TRAP: delay notice is for 47S, the job is on 47E; permit PND only in the system field",
+   "set": "test"
+  },
+  {
+   "job": "IM260099",
+   "cause": "insufficient",
+   "also_ok": [
+    "none"
+   ],
+   "evidence": [],
+   "dnd_total": 0,
+   "note": "tracker says 'on hold' and nothing else: must say not enough evidence",
+   "set": "test"
+  },
+  {
+   "job": "IM260100",
+   "cause": "none",
+   "evidence": [],
+   "dnd_total": 0,
+   "set": "test"
+  },
+  {
+   "job": "EX260009",
+   "cause": "k2_query",
+   "evidence": [
+    "20260621_0029.eml"
+   ],
+   "dnd_total": 735,
+   "set": "confirm"
+  },
+  {
+   "job": "IM260008",
+   "cause": "consignee_not_ready",
+   "also_ok": [
+    "do_hold"
+   ],
+   "also_held": [
+    "do_hold"
+   ],
+   "evidence": [
+    "20260701_0061.eml"
+   ],
+   "dnd_total": 4455,
+   "note": "D/O hold (freight unpaid) ended inside free time; warehouse full until 12/07 caused the charged days",
+   "set": "confirm"
+  },
+  {
+   "job": "IM260010",
+   "cause": "none",
+   "evidence": [],
+   "dnd_total": 0,
+   "set": "confirm"
+  },
+  {
+   "job": "IM260017",
+   "cause": "examination",
+   "evidence": [
+    "20260722_0130.eml"
+   ],
+   "dnd_total": 0,
+   "set": "confirm"
+  },
+  {
+   "job": "IM260021",
+   "cause": "valuation_query",
+   "evidence": [
+    "20260721_0128.eml"
+   ],
+   "dnd_total": 950,
+   "set": "confirm"
+  },
+  {
+   "job": "IM260024",
+   "cause": "none",
+   "evidence": [],
+   "dnd_total": 0,
+   "set": "confirm"
+  },
+  {
+   "job": "IM260046",
+   "cause": "none",
+   "evidence": [],
+   "dnd_total": 0,
+   "set": "confirm"
+  },
+  {
+   "job": "IM260055",
+   "cause": "hs_query",
+   "evidence": [
+    "20260915_0330.eml"
+   ],
+   "dnd_total": 0,
+   "note": "customs notice inside a forwarded message",
+   "set": "confirm"
+  },
+  {
+   "job": "IM260056",
+   "cause": "insufficient",
+   "evidence": [],
+   "not_evidence": [
+    "20260908_0309.eml"
+   ],
+   "dnd_total": 2020,
+   "note": "release 10 days after discharge, no reason given ('still waiting, see screenshot'); an ETA notice for another vessel is linked",
+   "set": "confirm"
+  },
+  {
+   "job": "IM260064",
+   "cause": "none",
+   "evidence": [],
+   "dnd_total": 0,
+   "set": "confirm"
+  },
+  {
+   "job": "IM260067",
+   "cause": "haulier",
+   "evidence": [
+    "20261012_0413.eml"
+   ],
+   "dnd_total": 1250,
+   "set": "confirm"
+  },
+  {
+   "job": "IM260070",
+   "cause": "valuation_query",
+   "evidence": [
+    "20261022_0448.eml"
+   ],
+   "dnd_total": 2260,
+   "note": "Malay tracker remark",
+   "set": "confirm"
+  },
+  {
+   "job": "IM260072",
+   "cause": "insufficient",
+   "evidence": [],
+   "dnd_total": 320,
+   "note": "only 'see attached, need your docs urgently'",
+   "set": "confirm"
+  },
+  {
+   "job": "IM260082",
+   "cause": "haulier",
+   "also_ok": [
+    "valuation_query"
+   ],
+   "also_held": [
+    "valuation_query"
+   ],
+   "evidence": [
+    "20261101_0494.eml"
+   ],
+   "dnd_total": 1410,
+   "note": "valuation query (quoted reply) delayed release inside free time; no trailer until 11/11 caused the charged days",
+   "set": "confirm"
+  },
+  {
+   "job": "IM260084",
+   "cause": "duty",
+   "also_ok": [
+    "valuation_query"
+   ],
+   "evidence": [
+    "20261106_0513.eml"
+   ],
+   "dnd_total": 2720,
+   "note": "tracker hints at a valuation query; the email says duty unpaid",
+   "set": "confirm"
+  }
+ ]
+}

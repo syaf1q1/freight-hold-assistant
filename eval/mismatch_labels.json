@@ -1,0 +1,12 @@
+{
+ "about": "Jobs whose documents really disagree (B/L vs invoice / packing list / K1), labelled 8 Dec 2026 from masked document text and emails: an email from us or the carrier says the B/L does not match, or the masked text shows it (different party token, gross weight differing by more than 2%). Every job whose emails mention a B/L discrepancy was read, plus every job the system flagged. Jobs not listed are taken as matching (not every one was read: recall is measured on these known cases only).",
+ "mismatch_jobs": {
+  "IM260001": "email: B/L consignee differs; documents show it",
+  "IM260005": "email: consignee name and gross weight differ; packing-list scan has no readable weight",
+  "IM260032": "B/L consignee is a different party from K1 and invoice",
+  "IM260065": "B/L gross 1,555.8 kg vs packing list 1,381.4 kg (11%)",
+  "IM260073": "email; B/L consignee has extra words; gross 450.0 vs 400.9 kg",
+  "IM260079": "B/L consignee token differs from K1 / invoice (system: check the original)",
+  "IM260097": "email: B/L consignee and weight differ"
+ }
+}

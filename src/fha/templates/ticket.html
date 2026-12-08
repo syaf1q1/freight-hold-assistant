@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block title %}Ticket {{ t.id }}{% endblock %}{% block body %}
+<h2>Ticket {{ t.id }} <span class="badge">{{ t.status }}</span>{% if overdue %} <span class="badge bad">overdue</span>{% endif %}</h2>
+<div class="row">
+<div class="card"><h3>Message</h3>
+<p class="muted">Received {{ t.received_at.replace('T',' ') }} &middot; chat {{ chat }} &middot; language {{ t.language or '?' }}</p>
+<p><strong>Masked:</strong> {{ t.text_masked }}</p>
+{% if original is not none %}<p><strong>Original:</strong> {{ original }}</p><p class="muted">Viewing the original was recorded in the audit log.</p>
+{% else %}<p><a href="{{ url_for('web.ticket', tid=t.id, show='original') }}">Show the customer's original words</a></p>{% endif %}
+<p><strong>Topic:</strong> {{ t.intent }} &middot; <strong>Jobs:</strong> {% for j in t.jobs %}<a href="{{ url_for('web.job', job=j) }}">{{ j }}</a> {% else %}-{% endfor %}</p>
+<p><strong>Why this status:</strong> {{ t.reason }}</p>
+{% if t.staff_notes %}<h4>Notes for staff</h4><pre>{{ t.staff_notes }}</pre>{% endif %}
+</div>
+<div class="card"><h3>Sources</h3>{% if t.sources %}<ul>{% for s in t.sources %}<li><span class="muted">{{ s.type }}</span>:
+{% if s.link %}<a href="{{ s.link }}" target="_blank" rel="noopener">{{ s.ref }}</a>{% else %}{{ s.ref }}{% endif %}{% if s.when %} <span class="muted">({{ s.when[:10] }})</span>{% endif %}</li>{% endfor %}</ul>
+{% else %}<p class="muted">No sources: a person must write this reply.</p>{% endif %}</div>
+</div>
+<div class="card"><h3>Reply</h3>
+{% if t.status in ('Pending review','Manual reply needed') %}
+<form method="post" action="{{ url_for('web.ticket_approve', tid=t.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<label for="text">{% if t.draft %}Proposed reply: edit if needed, then approve. Nothing is sent before approval.{% else %}No draft. Write the reply, then approve.{% endif %}</label>
+<textarea id="text" name="text" maxlength="3500">{{ t.draft or '' }}</textarea>
+<p><button>Approve and queue for sending</button></p></form>
+<form method="post" action="{{ url_for('web.ticket_reject', tid=t.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<label for="reason">Reject (no reply is sent): reason</label><input id="reason" name="reason" required style="width:70%"> <button class="danger">Reject</button></form>
+{% else %}
+<pre>{{ t.final_text or t.draft or '(none)' }}</pre>
+{% if t.decided_by %}<p class="muted">{{ 'Rejected' if t.status=='Rejected' else 'Approved' }} by {{ t.decided_by }} at {{ t.decided_at.replace('T',' ') }}{% if t.edited %} (edited){% endif %}{% if t.reject_reason %}: {{ t.reject_reason }}{% endif %}</p>{% endif %}
+{% if t.diff %}<h4>Changes made to the draft</h4><pre>{{ t.diff }}</pre>{% endif %}
+{% endif %}
+</div>
+<div class="card"><h3>Assignment</h3><p>Assigned to: <strong>{{ t.assigned_to or 'nobody' }}</strong></p>
+{% if t.status in ('New','Pending review','Manual reply needed','Approved','Sending') %}
+<form method="post" action="{{ url_for('web.ticket_assign', tid=t.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+{% if me.role == 'supervisor' %}<select name="to"><option value="">nobody</option>{% for u in staff %}<option value="{{ u.username }}" {% if u.username==t.assigned_to %}selected{% endif %}>{{ u.display }} ({{ u.role }})</option>{% endfor %}</select> <button class="secondary">Reassign</button>
+{% elif not t.assigned_to %}<button class="secondary">Take this ticket</button>{% endif %}</form>{% endif %}</div>
+<div class="card"><h3>History</h3><table><tr><th>When</th><th>Who</th><th>What</th><th>Detail</th></tr>
+{% for e in log %}<tr><td>{{ e.at.replace('T',' ') }}</td><td>{{ e.who }}</td><td>{{ e.action }}</td><td>{{ e.detail or '' }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

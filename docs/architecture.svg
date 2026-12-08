@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="30" font-size="20" font-weight="700">Freight Hold Assistant: data flow and privacy boundary</text>
+  <text x="20" y="50" font-size="11.5" fill="#333">Grey = existing company data (read only). Blue = new, built in this project. Green = local model on the company machine. Orange = overseas services. Red arrows cross the privacy boundary: masked text only.</text>
+
+  <!-- privacy boundary -->
+  <rect x="250" y="70" width="790" height="815" rx="10" fill="none" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="262" y="92" font-weight="700" fill="#b3261e">PRIVACY BOUNDARY: company machine (Malaysia). Real names, IC numbers, phones, emails, scans stay here.</text>
+
+  <!-- sources column -->
+  <text x="20" y="92" font-weight="600">Legacy job system exports</text>
+  <rect fill="#eceff1" stroke="#78909c" x="20" y="100" width="215" height="60" rx="6"/><text x="30" y="120" font-weight="600">Job, container, charge lists</text><text x="30" y="138" font-size="11.5" fill="#333">TXT / CSV reports, cp1252,</text><text x="30" y="152" font-size="11.5" fill="#333">page headers, mixed formats</text>
+  <rect fill="#eceff1" stroke="#78909c" x="20" y="168" width="215" height="60" rx="6"/><text x="30" y="188" font-weight="600">SE16 tables</text><text x="30" y="206" font-size="11.5" fill="#333">party master (personal data),</text><text x="30" y="220" font-size="11.5" fill="#333">customs refs, permit master</text>
+  <rect fill="#eceff1" stroke="#78909c" x="20" y="236" width="215" height="46" rx="6"/><text x="30" y="256" font-weight="600">Ops_Tracker.xlsx</text><text x="30" y="272" font-size="11.5" fill="#333">remarks EN/Malay, PIC, contact</text>
+  <rect fill="#eceff1" stroke="#78909c" x="20" y="290" width="215" height="46" rx="6"/><text x="30" y="310" font-weight="600">Emails (575 .eml)</text><text x="30" y="326" font-size="11.5" fill="#333">carrier, customs, customers</text>
+  <rect fill="#eceff1" stroke="#78909c" x="20" y="344" width="215" height="60" rx="6"/><text x="30" y="364" font-weight="600">PDF documents (474)</text><text x="30" y="382" font-size="11.5" fill="#333">text, scans, bundles,</text><text x="30" y="396" font-size="11.5" fill="#333">signatures, ID card copies</text>
+  <text x="20" y="432" font-weight="600">Company files</text>
+  <rect fill="#eceff1" stroke="#78909c" x="20" y="440" width="215" height="46" rx="6"/><text x="30" y="460" font-weight="600">Procedures + register</text><text x="30" y="476" font-size="11.5" fill="#333">current and superseded</text>
+  <rect fill="#eceff1" stroke="#78909c" x="20" y="494" width="215" height="46" rx="6"/><text x="30" y="514" font-weight="600">Closed cases (180 PDFs)</text><text x="30" y="530" font-size="11.5" fill="#333">some personal data</text>
+  <rect fill="#eceff1" stroke="#78909c" x="20" y="548" width="215" height="46" rx="6"/><text x="30" y="568" font-weight="600">telegram_contacts.csv</text><text x="30" y="584" font-size="11.5" fill="#333">chat id to customer</text>
+
+  <!-- people -->
+  <text x="20" y="650" font-weight="600">People</text>
+  <rect fill="#f3e5f5" stroke="#6a1b9a" x="20" y="660" width="215" height="46" rx="6"/><text x="30" y="680" font-weight="600">Customer</text><text x="30" y="696" font-size="11.5" fill="#333">asks in Telegram</text>
+  <rect fill="#f3e5f5" stroke="#6a1b9a" x="20" y="714" width="215" height="74" rx="6"/><text x="30" y="734" font-weight="600">Staff (browser)</text><text x="30" y="752" font-size="11.5" fill="#333">Operations executive, Supervisor:</text><text x="30" y="766" font-size="11.5" fill="#333">review, edit, approve.</text><text x="30" y="780" font-size="11.5" fill="#333">Admin: users, chats, procedures</text>
+
+  <!-- inside boundary: pipeline -->
+  <rect fill="#e3f2fd" stroke="#1565c0" x="275" y="105" width="230" height="74" rx="6"/><text x="285" y="125" font-weight="600">1 Ingest and link</text><text x="285" y="143" font-size="11.5" fill="#333">parse, clean, normalise containers;</text><text x="285" y="157" font-size="11.5" fill="#333">one table keyed by job, B/L,</text><text x="285" y="171" font-size="11.5" fill="#333">container (plain code)</text>
+  <rect fill="#e3f2fd" stroke="#1565c0" x="275" y="190" width="230" height="88" rx="6"/><text x="285" y="210" font-weight="600">3 Documents</text><text x="285" y="228" font-size="11.5" fill="#333">PyMuPDF text, RapidOCR (local) for</text><text x="285" y="242" font-size="11.5" fill="#333">scans, rotate, split bundles; ID card</text><text x="285" y="256" font-size="11.5" fill="#333">pages dropped; signatures blacked out;</text><text x="285" y="270" font-size="11.5" fill="#333">link to job; mismatch check</text>
+  <rect fill="#e3f2fd" stroke="#1565c0" x="275" y="289" width="230" height="60" rx="6"/><text x="285" y="309" font-weight="600">4 Events (rules, no model)</text><text x="285" y="327" font-size="11.5" fill="#333">emails, remarks, fields to dated</text><text x="285" y="341" font-size="11.5" fill="#333">events with their source line</text>
+  <rect fill="#e3f2fd" stroke="#1565c0" x="275" y="360" width="230" height="74" rx="6"/><text x="285" y="380" font-weight="600">5 Cause and D&amp;D (plain code)</text><text x="285" y="398" font-size="11.5" fill="#333">scored causes, timeline, conflicts,</text><text x="285" y="412" font-size="11.5" fill="#333">D&amp;D days and RM from TAR-01,</text><text x="285" y="426" font-size="11.5" fill="#333">split and payer from POL-01</text>
+
+  <!-- gateway -->
+  <rect fill="#e3f2fd" stroke="#1565c0" x="540" y="105" width="245" height="150" rx="6" stroke-width="2"/><text x="550" y="125" font-weight="600">2 Privacy gateway</text>
+  <text x="550" y="143" font-size="11.5" fill="#333">field policies (keep / token / drop);</text><text x="550" y="157" font-size="11.5" fill="#333">party dictionary + IC, passport, phone,</text><text x="550" y="171" font-size="11.5" fill="#333">email, address patterns;</text><text x="550" y="185" font-size="11.5" fill="#333">same value, same token ([PARTY_3]);</text><text x="550" y="199" font-size="11.5" fill="#333">IC numbers dropped</text>
+  <text x="550" y="219" font-weight="600" fill="#b3261e">Leak guard</text><text x="550" y="235" font-size="11.5" fill="#333">blocks any text that still holds</text><text x="550" y="249" font-size="11.5" fill="#333">personal data before it leaves</text>
+  <rect fill="#e8f5e9" stroke="#2e7d32" x="800" y="105" width="225" height="62" rx="6"/><text x="810" y="125" font-weight="600">Local model (Ollama)</text><text x="810" y="143" font-size="11.5" fill="#333">qwen3.5:4b finds names the rules</text><text x="810" y="157" font-size="11.5" fill="#333">missed; code verifies each one</text>
+  <rect fill="#e3f2fd" stroke="#1565c0" x="800" y="176" width="225" height="79" rx="6"/><text x="810" y="196" font-weight="600">Token vault</text><text x="810" y="214" font-size="11.5" fill="#333">values Fernet-encrypted (VAULT_KEY),</text><text x="810" y="228" font-size="11.5" fill="#333">HMAC lookup; staff "Show real</text><text x="810" y="242" font-size="11.5" fill="#333">names" only, audited</text>
+
+  <rect fill="#e3f2fd" stroke="#1565c0" x="540" y="275" width="245" height="88" rx="6"/><text x="550" y="295" font-weight="600">6 Search (RAG), masked index</text><text x="550" y="313" font-size="11.5" fill="#333">current procedures + masked closed</text><text x="550" y="327" font-size="11.5" fill="#333">cases; BM25 + vectors + Malay</text><text x="550" y="341" font-size="11.5" fill="#333">glossary; citations: doc, section,</text><text x="550" y="355" font-size="11.5" fill="#333">page link; cases = history only</text>
+
+  <rect fill="#e3f2fd" stroke="#1565c0" x="540" y="380" width="245" height="102" rx="6"/><text x="550" y="400" font-weight="600">7 Agent and tickets</text><text x="550" y="418" font-size="11.5" fill="#333">intent, references, chat ownership</text><text x="550" y="432" font-size="11.5" fill="#333">check, injection check; draft from</text><text x="550" y="446" font-size="11.5" fill="#333">checked facts + procedures, or</text><text x="550" y="460" font-size="11.5" fill="#333">"Manual reply needed"; nothing</text><text x="550" y="474" font-size="11.5" fill="#333">is sent without approval</text>
+
+  <rect fill="#e3f2fd" stroke="#1565c0" x="800" y="275" width="225" height="88" rx="6"/><text x="810" y="295" font-weight="600">AI harness</text><text x="810" y="313" font-size="11.5" fill="#333">versioned prompts, JSON checks,</text><text x="810" y="327" font-size="11.5" fill="#333">cache, retries, circuit breaker,</text><text x="810" y="341" font-size="11.5" fill="#333">token budget, template fallback,</text><text x="810" y="355" font-size="11.5" fill="#333">text-free run log with trace id</text>
+
+  <rect fill="#e3f2fd" stroke="#1565c0" x="800" y="380" width="225" height="102" rx="6"/><text x="810" y="400" font-weight="600">Worker</text><text x="810" y="418" font-size="11.5" fill="#333">Telegram long polling (offset kept</text><text x="810" y="432" font-size="11.5" fill="#333">with the ticket: no loss, no repeat),</text><text x="810" y="446" font-size="11.5" fill="#333">send approved replies once,</text><text x="810" y="460" font-size="11.5" fill="#333">review reminders; one leader</text><text x="810" y="474" font-size="11.5" fill="#333">via a database lease</text>
+
+  <rect fill="#e3f2fd" stroke="#1565c0" x="540" y="500" width="485" height="88" rx="6"/><text x="550" y="520" font-weight="600">8-9 Web app (Flask + waitress)</text><text x="550" y="538" font-size="11.5" fill="#333">sign-in, roles checked on the server, CSRF, CSP; ticket: draft, evidence, timeline, D&amp;D, citations;</text><text x="550" y="552" font-size="11.5" fill="#333">pending badge; overdue view; staff chatbot (procedures, cases, ticket status within the role);</text><text x="550" y="566" font-size="11.5" fill="#333">admin: users, chat links, procedure upload (PDF checked); append-only audit log;</text><text x="550" y="580" font-size="11.5" fill="#333">rate limits per user, IP and chat</text>
+
+  <rect fill="#e3f2fd" stroke="#1565c0" x="540" y="605" width="485" height="62" rx="6"/><text x="550" y="625" font-weight="600">SQLite app.db (local, never committed)</text><text x="550" y="643" font-size="11.5" fill="#333">tickets (customer text encrypted, masked copy), ticket log, users (scrypt), audit,</text><text x="550" y="657" font-size="11.5" fill="#333">worker lease, reminder state; WAL, one connection per thread</text>
+
+  <rect fill="#e3f2fd" stroke="#1565c0" x="275" y="450" width="230" height="138" rx="6"/><text x="285" y="470" font-weight="600">Masked outputs (data/clean)</text><text x="285" y="488" font-size="11.5" fill="#333">masked shipments, events,</text><text x="285" y="502" font-size="11.5" fill="#333">documents and answers: the only</text><text x="285" y="516" font-size="11.5" fill="#333">shipment data the model and the</text><text x="285" y="530" font-size="11.5" fill="#333">index ever see; redacted page</text><text x="285" y="544" font-size="11.5" fill="#333">images and case PDFs for staff</text><text x="285" y="558" font-size="11.5" fill="#333">(re-OCR check: 0 personal data</text><text x="285" y="572" font-size="11.5" fill="#333">left on 198 redacted pages)</text>
+
+  <!-- outside -->
+  <text x="1060" y="92" font-weight="600" fill="#e65100">Outside the boundary (overseas)</text>
+  <rect fill="#fff3e0" stroke="#e65100" x="1060" y="105" width="320" height="100" rx="6"/><text x="1070" y="125" font-weight="600">OpenAI gpt-6-luna (optional)</text><text x="1070" y="143" font-size="11.5" fill="#333">receives masked, already-checked facts only;</text><text x="1070" y="157" font-size="11.5" fill="#333">rewords explanations, procedure answers and</text><text x="1070" y="171" font-size="11.5" fill="#333">drafts; reply refused if it adds a number, a</text><text x="1070" y="185" font-size="11.5" fill="#333">citation, a promise or personal data.</text><text x="1070" y="199" font-size="11.5" fill="#333">Off = template answers, still correct</text>
+  <rect fill="#fff3e0" stroke="#e65100" x="1060" y="220" width="320" height="86" rx="6"/><text x="1070" y="240" font-weight="600">OpenAI text-embedding-3-small</text><text x="1070" y="258" font-size="11.5" fill="#333">procedure text (no personal data), masked</text><text x="1070" y="272" font-size="11.5" fill="#333">closed-case chunks, masked questions;</text><text x="1070" y="286" font-size="11.5" fill="#333">down = keyword search only (degraded)</text><text x="1070" y="300" font-size="11.5" fill="#333">vectors cached by text hash</text>
+  <rect fill="#fff3e0" stroke="#e65100" x="1060" y="380" width="320" height="102" rx="6"/><text x="1070" y="400" font-weight="600">Telegram (Bot API; simulator in tests)</text><text x="1070" y="418" font-size="11.5" fill="#333">customer messages in; approved replies out,</text><text x="1070" y="432" font-size="11.5" fill="#333">only to the chat linked to that customer;</text><text x="1070" y="446" font-size="11.5" fill="#333">unlinked chats get a fixed reply with</text><text x="1070" y="460" font-size="11.5" fill="#333">no shipment details. Telegram is an</text><text x="1070" y="474" font-size="11.5" fill="#333">overseas service (privacy note)</text>
+  <rect fill="#fff3e0" stroke="#e65100" x="1060" y="500" width="320" height="62" rx="6"/><text x="1070" y="520" font-weight="600">Company mail server (SMTP)</text><text x="1070" y="538" font-size="11.5" fill="#333">reminder after REVIEW_REMINDER_MINUTES:</text><text x="1070" y="552" font-size="11.5" fill="#333">ticket number, wait time, link only</text>
+
+  <!-- arrows -->
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M235,130 H275"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M235,198 C255,198 255,160 275,160"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M235,259 C255,259 255,312 275,312"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M235,326 H275"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M235,374 C255,374 255,250 275,250"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M235,463 H275"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M235,517 H275"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M235,571 H275"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M390,179 V190"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M390,278 V289"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M390,349 V360"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M390,434 V450"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M505,140 H540"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M505,400 H540"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M505,470 C522,470 522,345 540,345"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M505,560 C522,560 522,460 540,460"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M785,135 H800"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M785,215 H800"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M662,482 V500"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M662,588 V605"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M912,482 V500"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M785,320 H800"/>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M235,683 H1392 V431 H1380"/>
+  <text x="560" y="678" font-size="11" fill="#444">customer message in Telegram, reply after approval</text>
+  <path stroke="#444" stroke-width="1.4" fill="none" d="M235,751 H520 V545 H540"/>
+  <text x="300" y="745" font-size="11" fill="#444">sign in, review, approve</text>
+  <path stroke="#b3261e" stroke-width="1.8" fill="none" d="M1025,282 C1045,282 1045,160 1060,160"/>
+  <path stroke="#b3261e" stroke-width="1.8" fill="none" d="M1025,296 H1060"/>
+  <path stroke="#b3261e" stroke-width="1.8" fill="none" d="M1025,430 H1060"/>
+  <path stroke="#b3261e" stroke-width="1.8" fill="none" d="M1025,470 C1045,470 1045,530 1060,530"/>
+
+  <text x="262" y="772" font-weight="600">Plain code vs AI vs people</text>
+  <text x="262" y="792" font-size="11.5" fill="#333">Plain code: linking, D&amp;D arithmetic, cause scoring, routing, every check. Local model: second pass for names (never leaves the machine).</text>
+  <text x="262" y="808" font-size="11.5" fill="#333">Cloud model: optional wording of facts the code already decided; refused and replaced by the template when it adds anything.</text>
+  <text x="262" y="824" font-size="11.5" fill="#333">People: approve or edit every customer reply; answer the hard cases the agent hands over; only staff can re-identify tokens.</text>
+  <text x="262" y="860" font-weight="600">New: everything in blue and green. Unchanged: the legacy job system and company files (read from exports only, no database access).</text>
+  <g id="heads">
+    <polygon points="1060,430 1051,425.5 1051,434.5" fill="#b3261e"/>
+    <polygon points="1025,430 1034,425.5 1034,434.5" fill="#b3261e"/>
+    <polygon points="275.0,130.0 266.0,134.5 266.0,125.5" fill="#444"/>
+    <polygon points="275.0,160.0 266.0,164.5 266.0,155.5" fill="#444"/>
+    <polygon points="275.0,312.0 266.0,316.5 266.0,307.5" fill="#444"/>
+    <polygon points="275.0,326.0 266.0,330.5 266.0,321.5" fill="#444"/>
+    <polygon points="275.0,250.0 266.0,254.5 266.0,245.5" fill="#444"/>
+    <polygon points="275.0,463.0 266.0,467.5 266.0,458.5" fill="#444"/>
+    <polygon points="275.0,517.0 266.0,521.5 266.0,512.5" fill="#444"/>
+    <polygon points="275.0,571.0 266.0,575.5 266.0,566.5" fill="#444"/>
+    <polygon points="390.0,190.0 385.5,181.0 394.5,181.0" fill="#444"/>
+    <polygon points="390.0,289.0 385.5,280.0 394.5,280.0" fill="#444"/>
+    <polygon points="390.0,360.0 385.5,351.0 394.5,351.0" fill="#444"/>
+    <polygon points="390.0,450.0 385.5,441.0 394.5,441.0" fill="#444"/>
+    <polygon points="540.0,140.0 531.0,144.5 531.0,135.5" fill="#444"/>
+    <polygon points="540.0,400.0 531.0,404.5 531.0,395.5" fill="#444"/>
+    <polygon points="540.0,345.0 531.0,349.5 531.0,340.5" fill="#444"/>
+    <polygon points="540.0,460.0 531.0,464.5 531.0,455.5" fill="#444"/>
+    <polygon points="800.0,135.0 791.0,139.5 791.0,130.5" fill="#444"/>
+    <polygon points="800.0,215.0 791.0,219.5 791.0,210.5" fill="#444"/>
+    <polygon points="662.0,500.0 657.5,491.0 666.5,491.0" fill="#444"/>
+    <polygon points="662.0,605.0 657.5,596.0 666.5,596.0" fill="#444"/>
+    <polygon points="912.0,500.0 907.5,491.0 916.5,491.0" fill="#444"/>
+    <polygon points="800.0,320.0 791.0,324.5 791.0,315.5" fill="#444"/>
+    <polygon points="1380.0,431.0 1389.0,426.5 1389.0,435.5" fill="#444"/>
+    <polygon points="540.0,545.0 531.0,549.5 531.0,540.5" fill="#444"/>
+    <polygon points="1060.0,160.0 1051.0,164.5 1051.0,155.5" fill="#b3261e"/>
+    <polygon points="1060.0,296.0 1051.0,300.5 1051.0,291.5" fill="#b3261e"/>
+    <polygon points="1060.0,530.0 1051.0,534.5 1051.0,525.5" fill="#b3261e"/>
+  </g>
+</svg>

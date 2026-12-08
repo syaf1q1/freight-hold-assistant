@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Telegram chats{% endblock %}{% block body %}
+<h2>Telegram chats linked to customers</h2>
+<p class="muted">Shipment details are sent only to a chat linked to the customer that owns the shipment. Link a chat only after the customer's account handler confirms it.</p>
+<table><tr><th>Chat id</th><th>Customer</th><th>Linked by</th><th>When</th><th>Status</th><th></th></tr>
+{% for l in links %}<tr><td>{{ l.chat_id }}</td><td>{{ l.party_id }} {{ names.get(l.party_id, '') }}</td><td>{{ l.linked_by }}</td><td>{{ l.linked_at.replace('T',' ') }}</td><td>{{ 'linked' if l.active else 'unlinked' }}</td>
+<td>{% if l.active %}<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="op" value="unlink"><input type="hidden" name="chat_id" value="{{ l.chat_id }}"><button class="secondary">Unlink</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No chats linked.</td></tr>{% endfor %}</table>
+<div class="card" style="margin-top:16px"><h3>Link a chat</h3><form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="op" value="link">
+<label>Chat id</label><input name="chat_id" required pattern="-?[0-9]+">
+<label>Customer</label><select name="party_id">{% for pid, n in names|dictsort %}<option value="{{ pid }}">{{ pid }} {{ n }}</option>{% endfor %}</select>
+<p><button>Link</button></p></form></div>
+{% endblock %}

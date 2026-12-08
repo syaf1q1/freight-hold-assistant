@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}{% block body %}
+<div class="card" style="max-width:380px;margin:40px auto">
+<h2>Staff sign-in</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<label for="u">Username</label><input id="u" name="username" autocomplete="username" required autofocus style="width:100%">
+<label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required style="width:100%">
+<p><button>Sign in</button></p></form>
+<p class="muted">Accounts are created by an admin. Five wrong passwords lock the account for 15 minutes.</p></div>
+{% endblock %}

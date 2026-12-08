@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ rec.job }}{% endblock %}{% block body %}
+<h2>{{ rec.job }} <span class="badge">{{ rec.direction }}</span> <span class="badge">{{ rec.status }}</span></h2>
+<p>{% if reveal %}<strong>Real names shown</strong> (recorded in the audit log). <a href="{{ url_for('web.job', job=rec.job) }}">Hide</a>
+{% else %}Masked view. <a href="{{ url_for('web.job', job=rec.job, names='show') }}">Show real names</a>{% endif %}</p>
+<div class="card"><h3>Explanation</h3><pre>{{ rec.explanation }}</pre>
+<p class="muted">Confidence: {{ rec.confidence }}</p>
+{% if rec.conflicts %}<h4>Conflicting evidence</h4><ul>{% for c in rec.conflicts %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+{% if rec.missing %}<h4>Missing</h4><ul>{% for m in rec.missing %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}</div>
+{% if rec.main_cause %}<div class="card"><h3>Evidence for the main cause</h3><table><tr><th>When</th><th>Source</th><th>Kind</th><th>Text</th></tr>
+{% for e in rec.main_cause.evidence %}<tr><td>{{ (e.when or '')[:16].replace('T',' ') }}</td><td>{{ e.source }}</td><td>{{ e.kind }}</td><td>{{ e.text }}</td></tr>{% endfor %}</table></div>{% endif %}
+<div class="card"><h3>Timeline</h3><table><tr><th>When</th><th>What</th><th>Source</th></tr>
+{% for e in rec.timeline %}<tr><td>{{ (e.when or '')[:16].replace('T',' ') }}</td><td>{{ e.label or e.kind }}</td><td>{{ e.source }}</td></tr>{% endfor %}</table></div>
+{% endblock %}
