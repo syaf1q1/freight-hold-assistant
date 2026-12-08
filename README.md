@@ -370,42 +370,50 @@ The agent already hands the first three to a person.
 
 ## Improvement plan
 
-> Draft for the author to review and put in their own words.
+If I had more time, these are the changes I would make, in this order. The biggest gains do not come from a
+better model. They come from changing how the company records information in the first place.
 
-**The prototype**
-1. **More real review timing.** The "after" time rests on one timed review. Next: a week of shadow use, with
-   staff answering real questions while the ticket log measures review time and edit rate. Small effort; needs
-   the operations team's time.
-2. **Retention and keys.** Build the retention purge, move `VAULT_KEY` to a key store, and encrypt the disk
-   (about 3-5 days; IT).
-3. **Supervisor dashboard.** Response times and the most common causes from the ticket log and the cause records
-   (about 3 days). It shows where holds come from, which is the business value.
-4. **Better scans.** A second OCR engine or a document-AI service *hosted in Malaysia* for the 43 unreadable
-   pages, with the same redaction checks (about 1 week plus cost).
+### 1. Change how the company works (biggest win)
 
-**The company's way of working.** The tool spends most of its effort guessing *why* from emails and free-text
-remarks. Better:
-- **A reason code with every status change.** When staff set `HLD` or `QRY` in the job system, they pick a reason
-  (customs query, permit, D/O, document mismatch ...) and a date. This needs a small change to the job system and
-  a habit change for operations. It is the biggest win: causes become recorded facts, not inferences.
-- **Structured carrier and customs notices.** Ask the main carriers for EDI or API status messages instead of
-  free-text emails. Medium effort with each carrier; it removes personal data from the stream too.
-- **No ID cards by email or chat.** Customers upload identity documents through one secure form that is kept out
-  of the shipment record. This cuts the most sensitive data at the source.
-- **A document checklist at booking.** It checks B/L against invoice and packing-list consignee and weight before
-  the vessel arrives, using the same mismatch check, so the hold never happens.
+Today the assistant spends most of its effort *guessing* why a container is held, by reading emails and
+free-text remarks. If the reason were written down when the hold happens, there would be nothing to guess.
 
-**What comes first and why:**
-1. Reason codes and the dashboard (cheap, and they make every later answer more reliable).
-2. Shadow use and review timing.
-3. Retention and keys (needed before real data).
-4. Carrier data feeds (longer lead time).
+- **Pick a reason with every status change.** When staff set a job to `HLD` or `QRY`, they choose a reason from
+  a short list (customs query, permit, D/O, document mismatch, ...) and a date. This is a small change to the
+  job system and a new habit for the operations team. The cause becomes a recorded fact instead of an
+  inference, so every answer becomes more reliable.
+- **Check documents at booking, not after arrival.** Run the same mismatch check the assistant already uses
+  (B/L against invoice and packing list: consignee and weight) before the vessel arrives. A mismatch found early
+  is fixed early, and the hold never happens.
+- **Stop receiving ID cards by email or chat.** Customers upload identity documents through one secure form that
+  is kept away from the shipment record. This removes the most sensitive personal data at the source.
+- **Ask the main carriers for structured status messages** (EDI or API) instead of free-text emails. This takes
+  longer because each carrier must agree, but it gives cleaner data and less personal data in the stream.
 
-**Risks:**
-- Staff skipping the reason code under time pressure; mitigated by a short pick list and the supervisor
-  dashboard.
-- Carriers not cooperating.
-- Over-trust in drafts; mitigated by sources on the review screen and hand-over rules.
+### 2. Improve the prototype
+
+| What | Why | Effort |
+|---|---|---|
+| **Supervisor dashboard**: response times and the most common hold causes, from the ticket log | Shows managers where holds come from, which is the real business value | About 3 days |
+| **One week of shadow use**: staff answer real questions with the tool while the ticket log measures review time and how often drafts are edited | My "after" time is based on one timed review; a week of real use gives a trustworthy number | Small, but needs the operations team's time |
+| **Retention and key safety**: build the automatic deletion of old data, move `VAULT_KEY` into a key store, encrypt the disk | Required before the tool touches real customer data | About 3-5 days, with IT |
+| **Better scan reading**: a second OCR engine, or a document-AI service hosted in Malaysia, for the 43 pages that cannot be read today, with the same masking checks | Fewer "evidence is weak" cases that need a person | About 1 week, plus running cost |
+
+### What comes first, and why
+
+1. **Reason codes and the dashboard.** They are cheap, and they make every later answer more reliable.
+2. **Shadow use.** It proves the time saving with real numbers before anyone pays for more.
+3. **Retention and keys.** These must be done before real data is used.
+4. **Carrier data feeds.** Start the talks early, because they take the longest.
+
+### Risks and how I would handle them
+
+- **Staff skip the reason code when they are busy.** Keep the list short, and let the dashboard show which jobs
+  have no reason, so supervisors can follow up.
+- **Carriers do not cooperate.** The tool keeps working from emails, as it does today; feeds are a bonus, not a
+  requirement.
+- **Staff trust the drafts too much.** The review screen always shows the sources, nothing is sent without
+  approval, and weak or risky cases are handed to a person with no draft at all.
 
 ## AI assistance
 
