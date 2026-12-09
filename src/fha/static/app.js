@@ -17,3 +17,29 @@
   show(parseInt(badge.textContent || "0", 10));
   setInterval(refresh, 30000);
 })();
+
+// Filter the visible ticket view without fetching or exposing other tickets.
+(function () {
+  var search = document.getElementById("ticket-search");
+  if (!search) return;
+  var tickets = Array.from(document.querySelectorAll("[data-ticket]"), function (row) {
+    return { row: row, text: row.textContent.toLowerCase() };
+  });
+  var count = document.querySelector("[data-ticket-count]");
+  var empty = document.querySelector("[data-empty-search]");
+
+  function filter() {
+    var query = search.value.trim().toLowerCase();
+    var visible = 0;
+    tickets.forEach(function (ticket) {
+      ticket.row.hidden = !ticket.text.includes(query);
+      if (!ticket.row.hidden) visible += 1;
+    });
+    count.textContent = visible + (visible === 1 ? " ticket" : " tickets");
+    empty.hidden = visible !== 0;
+  }
+
+  search.parentElement.hidden = false;
+  search.addEventListener("input", filter);
+  filter();
+})();

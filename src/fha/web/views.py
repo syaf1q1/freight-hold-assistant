@@ -146,16 +146,16 @@ def _overdue(t: dict) -> bool:
 def tickets():
     view = request.args.get("view", "pending")
     me, role = g.user["username"], g.user["role"]
-    rows = [t for t in svc().store.list() if visible_to(t, me, role)]
-    if view == "pending":
-        rows = [t for t in rows if t["status"] in PENDING]
-    elif view == "open":
-        rows = [t for t in rows if t["status"] in OPEN]
-    elif view == "overdue":
-        rows = [t for t in rows if _overdue(t)]
-    for t in rows:
+    visible = [t for t in svc().store.list() if visible_to(t, me, role)]
+    for t in visible:
         t["overdue"] = _overdue(t)
-    return render_template("tickets.html", rows=rows, view=view)
+    queues = {
+        "pending": [t for t in visible if t["status"] in PENDING],
+        "open": [t for t in visible if t["status"] in OPEN],
+        "overdue": [t for t in visible if t["overdue"]],
+    }
+    return render_template("tickets.html", rows=queues.get(view, visible), view=view,
+                           counts={name: len(rows) for name, rows in queues.items()})
 
 
 def _ticket_or_404(tid: int) -> dict:

@@ -1,13 +1,17 @@
-{% extends "base.html" %}{% block title %}Assistant{% endblock %}{% block body %}
-<h2>Assistant</h2>
-<p class="muted">Ask about procedures and closed cases (answers cite document, section and page), or about tickets
-(status, who is handling, what is overdue){% if me.role == 'admin' %}, which the Admin role cannot see{% endif %}.
-The assistant only reads; it never approves or sends anything.</p>
-{% for h in history %}<div class="card">
-<p><strong>You:</strong> {{ h.q }}</p>
-{% set r = h.r %}<p><strong>Assistant:</strong> {{ r.text }}</p>
-{% if r.rows %}<table><tr><th>Ticket</th><th>Status</th><th>Handled by</th><th>Jobs</th><th>Waiting</th></tr>
-{% for t in r.rows %}<tr><td>{% if me.role in ('ops','supervisor') %}<a href="{{ url_for('web.ticket', tid=t.id) }}">{{ t.id }}</a>{% else %}{{ t.id }}{% endif %}</td><td>{{ t.status }}{% if t.overdue %} <span class="badge bad">overdue</span>{% endif %}</td><td>{{ t.assigned }}</td><td>{{ t.jobs }}</td><td>{{ t.waited }}</td></tr>{% endfor %}</table>{% endif %}
+{% extends "base.html" %}{% from "_ui.html" import icon %}{% block title %}Assistant{% endblock %}{% block main_class %}chat-layout{% endblock %}{% block body %}
+<div class="page-heading"><h1>Assistant</h1></div>
+<div class="card chat-welcome">
+  <span class="stat-icon pending">{{ icon('chat') }}</span>
+  <div><h2>Ask a question</h2>
+  <p class="muted">Look up procedures and similar closed cases with links to their sources.{% if me.role in ('ops','supervisor') %} You can also check ticket status, assignments and overdue replies.{% endif %}</p></div>
+</div>
+{% for h in history %}
+<article class="card chat-thread">
+  <div class="chat-question"><strong>You</strong><p>{{ h.q }}</p></div>
+  <div class="chat-answer">
+  {% set r = h.r %}<strong>Assistant</strong><p class="chat-reply">{{ r.text }}</p>
+{% if r.rows %}<div class="table-scroll panel table-panel" role="region" aria-label="Matching tickets" tabindex="0"><table><thead><tr><th scope="col">Ticket</th><th scope="col">Status</th><th scope="col">Handled by</th><th scope="col">Jobs</th><th scope="col">Waiting</th></tr></thead><tbody>
+{% for t in r.rows %}<tr><td>{% if me.role in ('ops','supervisor') %}<a href="{{ url_for('web.ticket', tid=t.id) }}">{{ t.id }}</a>{% else %}{{ t.id }}{% endif %}</td><td>{{ t.status }}{% if t.overdue %} <span class="badge bad">overdue</span>{% endif %}</td><td>{{ t.assigned }}</td><td>{{ t.jobs }}</td><td>{{ t.waited }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
 {% if r.citations %}<ol>{% for c in r.citations %}<li>{{ c.doc }} v{{ c.version }} {{ c.title }}, section {{ c.section }} ({{ c.section_title }}), page {{ c.page }}: <a href="{{ c.link }}" target="_blank" rel="noopener">open at page {{ c.page }}</a></li>{% endfor %}</ol>{% endif %}
 {% if r.kind == 'procedures' %}
  {% if r.cases %}<h4>Similar closed cases <span class="muted">(how it was handled before; history only, not rules and not evidence for a current shipment)</span></h4><ul>
@@ -16,8 +20,9 @@ The assistant only reads; it never approves or sends anything.</p>
   {% for w in h2.warnings %}<br><span class="badge bad">Warning</span> {{ w }}{% endfor %}</li>{% endfor %}</ul>
  {% else %}<p class="muted">No matching closed case.</p>{% endif %}
 {% endif %}
-</div>{% endfor %}
-<form method="post" class="card"><input type="hidden" name="csrf" value="{{ csrf_token }}">
-<label for="q">Question (English or Malay)</label><input id="q" name="q" maxlength="500" required autofocus style="width:100%" placeholder="e.g. Who pays D&D when the import permit is late?  /  Which tickets are overdue?">
-<p><button>Ask</button></p></form>
+</div>
+</article>{% endfor %}
+<form method="post" class="card composer"><input type="hidden" name="csrf" value="{{ csrf_token }}">
+<label for="q">Question (English or Malay)</label><div class="inline-actions"><input id="q" name="q" maxlength="500" required placeholder="What would you like to know?">
+<button>Ask {{ icon('arrow') }}</button></div></form>
 {% endblock %}

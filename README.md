@@ -73,6 +73,20 @@ with its sources, a citation opening the procedure at the cited page, the hard c
 the staff assistant, a reminder email and the audit log. All data in it is test data; the shot list is in
 [docs/video_script.md](docs/video_script.md).
 
+### Screenshots
+
+The ticket queue: waiting, open and overdue counts, then the tickets the signed-in person may review.
+
+![Ticket queue](docs/screenshots/ticket_queue.png)
+
+A ticket: the masked message, why it has this status, the proposed reply, and every source it was built from.
+
+![Ticket with a drafted reply and its sources](docs/screenshots/ticket_draft.png)
+
+The staff assistant: an answer with the procedure, section and page, and similar closed cases marked as history only.
+
+![Staff assistant answer with citations](docs/screenshots/assistant.png)
+
 ## Architecture
 
 The data flow: the sources, the privacy boundary (red dashed line), what crosses it (masked text only, red

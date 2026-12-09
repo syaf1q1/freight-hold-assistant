@@ -1,9 +1,21 @@
-{% extends "base.html" %}{% block title %}Sign in{% endblock %}{% block body %}
-<div class="card" style="max-width:380px;margin:40px auto">
-<h2>Staff sign-in</h2>
-<form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}">
-<label for="u">Username</label><input id="u" name="username" autocomplete="username" required autofocus style="width:100%">
-<label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required style="width:100%">
-<p><button>Sign in</button></p></form>
-<p class="muted">Accounts are created by an admin. Five wrong passwords lock the account for 15 minutes.</p></div>
+{% extends "base.html" %}
+{% from "_ui.html" import icon %}
+{% block title %}Sign in · Freight Hold Assistant{% endblock %}
+{% block main_class %}login-layout{% endblock %}
+{% block body %}
+<section class="login-form" aria-labelledby="login-title">
+  <div class="brand"><span class="brand-mark">{{ icon('brand') }}</span><span>Freight Hold<small>Assistant</small></span></div>
+  <h1 id="login-title">Staff sign-in</h1>
+  <p class="muted">Use your staff account to open the workspace.</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}">
+    <label for="u">Username</label>
+    <input id="u" name="username" autocomplete="username" required autofocus>
+    <label for="p">Password</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <button>Sign in {{ icon('arrow') }}</button>
+  </form>
+  <p class="login-note">An administrator can create your account. Five incorrect passwords lock your account for 15 minutes.</p>
+</section>
+<div class="login-art" aria-hidden="true"></div>
 {% endblock %}

@@ -1,14 +1,14 @@
 {% extends "base.html" %}{% block title %}Procedures{% endblock %}{% block body %}
-<h2>Procedure documents</h2>
+<div class="page-heading"><h1>Procedure documents</h1></div>
 {% if stale %}<p class="flash error">A new version was added. Run <code>python -m fha rag-build</code> so search uses it.</p>{% endif %}
-<table><tr><th>Code</th><th>Version</th><th>Title</th><th>Effective</th><th>Status</th><th>File</th></tr>
+<div class="table-scroll panel table-panel" role="region" aria-label="Procedure versions" tabindex="0"><table><thead><tr><th scope="col">Code</th><th scope="col">Version</th><th scope="col">Title</th><th scope="col">Effective</th><th scope="col">Status</th><th scope="col">File</th></tr></thead><tbody>
 {% for r in rows %}<tr><td>{{ r.doc_code }}</td><td>{{ r.version }}</td><td>{{ r.title }}</td><td>{{ r.effective }}</td>
 <td><span class="badge {{ 'ok' if r.status=='Current' else '' }}">{{ r.status }}</span></td>
-<td>{% if r.status=='Current' %}<a href="{{ url_for('procedure_pdf', name=r.file) }}" target="_blank" rel="noopener">{{ r.file }}</a>{% else %}{{ r.file }}{% endif %}</td></tr>{% endfor %}</table>
-<div class="card" style="margin-top:16px"><h3>Add a new version</h3>
+<td>{% if r.status=='Current' %}<a href="{{ url_for('procedure_pdf', name=r.file) }}" target="_blank" rel="noopener">{{ r.file }}</a>{% else %}{{ r.file }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h3>Add a new version</h3>
 <form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{ csrf_token }}">
-<div class="row"><div><label>Document code</label><input name="doc_code" required placeholder="SOP-IMP-04"></div><div><label>Version</label><input name="version" required pattern="[0-9]+"></div>
-<div><label>Title</label><input name="title" required></div><div><label>Effective date</label><input name="effective" type="date" required></div>
-<div><label>PDF (at most 10 MB)</label><input name="file" type="file" accept="application/pdf" required></div></div>
-<p class="muted">The previous Current version becomes Superseded.</p><p><button>Upload</button></p></form></div>
+<div class="row form-grid"><div><label for="create-doc_code">Document code</label><input id="create-doc_code" name="doc_code" required placeholder="SOP-IMP-04"></div><div><label for="create-version">Version</label><input id="create-version" name="version" required pattern="[0-9]+"></div>
+<div><label for="create-title">Title</label><input id="create-title" name="title" required></div><div><label for="create-effective">Effective date</label><input id="create-effective" name="effective" type="date" required></div>
+<div><label for="create-file">PDF (at most 10 MB)</label><input id="create-file" name="file" type="file" accept="application/pdf" required></div></div>
+<p class="muted">The previous Current version becomes Superseded.</p><p class="form-actions"><button>Upload</button></p></form></div>
 {% endblock %}

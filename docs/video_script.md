@@ -43,6 +43,32 @@ This posts two held-out owner messages that should get drafts. For the hard case
 **All open** with status "Manual reply needed" (an injection attempt or conflicting evidence). Check its
 reason line before recording.
 
+## Final video (9 Dec 2026, new design)
+
+2 min 41 s, 720p, no sound; captions on screen. The web screens were recorded in a clean browser with the test
+accounts (ops, admin, supervisor); the Telegram and mailbox shots are from the first recording. All frames were
+checked for personal data, tokens and private browser content before publishing.
+
+| Start | Shot | Shows (brief item) |
+| --- | --- | --- |
+| 0:00 | Title card | - |
+| 0:05 | Architecture diagram: the privacy boundary | The cloud model only sees masked text |
+| 0:13 | Phone: a customer asks on Telegram | Customer message |
+| 0:25 | Phone: fixed reply to an unlinked chat | Sent reply; no shipment data for an unlinked chat |
+| 0:33 | Ticket queue (counts, tabs, list) | Tickets waiting for review |
+| 0:42 | Ticket 4: masked message, notes, proposed reply, sources | Drafted reply with its citations |
+| 0:55 | The cited SOP opens at the cited page | Citation check |
+| 1:03 | Ticket 7: weak evidence, no draft | Hard case |
+| 1:15 | Ticket 20: approve, then the Approved status | Approval |
+| 1:27 | Assistant: a D&D question answered with SOP pages and similar closed cases | Staff chatbot |
+| 1:52 | Admin: procedure documents and versions | Procedures the assistant cites |
+| 2:03 | Test mailbox: reminder emails | Reminder email |
+| 2:12 | Supervisor: overdue tickets | Overdue view |
+| 2:20 | Audit log: who approved what, and the action log | Audit trail |
+| 2:35 | End card with the repository link | - |
+
+The plan below was written before recording.
+
 ## Shots
 
 | Time | Shot | Say |

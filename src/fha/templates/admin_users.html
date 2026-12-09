@@ -1,20 +1,20 @@
 {% extends "base.html" %}{% block title %}Users{% endblock %}{% block body %}
-<h2>Users</h2>
-<table><tr><th>Username</th><th>Name</th><th>Role</th><th>Status</th><th>Last sign-in</th><th>Change</th></tr>
+<div class="page-heading"><h1>Users</h1></div>
+<div class="table-scroll panel table-panel" role="region" aria-label="Staff accounts" tabindex="0"><table><thead><tr><th scope="col">Username</th><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Last sign-in</th><th scope="col">Change</th></tr></thead><tbody>
 {% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.display }}</td>
 <td><form method="post" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="op" value="role"><input type="hidden" name="uid" value="{{ u.id }}">
-<select name="role">{% for k, v in ROLES.items() %}<option value="{{ k }}" {% if k==u.role %}selected{% endif %}>{{ v }}</option>{% endfor %}</select> <button class="secondary">Set</button></form></td>
+<select name="role" aria-label="Role for {{ u.username }}">{% for k, v in ROLES.items() %}<option value="{{ k }}" {% if k==u.role %}selected{% endif %}>{{ v }}</option>{% endfor %}</select> <button class="secondary">Set</button></form></td>
 <td>{{ 'active' if u.active else 'inactive' }}{% if u.must_change %}, must change password{% endif %}{% if u.locked_until %}, locked until {{ u.locked_until }}{% endif %}</td>
 <td>{{ (u.last_login or '-').replace('T',' ') }}</td>
 <td><form method="post" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="uid" value="{{ u.id }}">
 <input type="hidden" name="op" value="{{ 'deactivate' if u.active else 'activate' }}"><button class="secondary">{{ 'Deactivate' if u.active else 'Activate' }}</button></form>
 <form method="post" style="display:inline"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="uid" value="{{ u.id }}"><input type="hidden" name="op" value="reset">
-<input name="password" type="password" placeholder="one-time password" autocomplete="new-password" minlength="12" required> <button class="secondary">Reset</button></form></td></tr>{% endfor %}</table>
-<div class="card" style="margin-top:16px"><h3>Add a user</h3>
+<input name="password" type="password" placeholder="One-time password" aria-label="New password for {{ u.username }}" autocomplete="new-password" minlength="12" required> <button class="secondary">Reset</button></form></td></tr>{% endfor %}</tbody></table></div>
+<div class="card"><h3>Add a user</h3>
 <form method="post"><input type="hidden" name="csrf" value="{{ csrf_token }}"><input type="hidden" name="op" value="create">
-<div class="row"><div><label>Username</label><input name="username" required pattern="[A-Za-z0-9._]{1,40}"></div><div><label>Display name</label><input name="display"></div>
-<div><label>Work email (for review reminders)</label><input name="email" type="email"></div>
-<div><label>Role</label><select name="role">{% for k, v in ROLES.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
-<div><label>One-time password (they must change it)</label><input name="password" type="password" autocomplete="new-password" minlength="12" required></div></div>
-<p><button>Add user</button></p></form></div>
+<div class="row form-grid"><div><label for="create-username">Username</label><input id="create-username" name="username" required pattern="[A-Za-z0-9._]{1,40}"></div><div><label for="create-display">Display name</label><input id="create-display" name="display"></div>
+<div><label for="create-email">Work email (for review reminders)</label><input id="create-email" name="email" type="email"></div>
+<div><label for="create-role">Role</label><select id="create-role" name="role">{% for k, v in ROLES.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+<div><label for="create-password">One-time password (they must change it)</label><input id="create-password" name="password" type="password" autocomplete="new-password" minlength="12" required></div></div>
+<p class="form-actions"><button>Add user</button></p></form></div>
 {% endblock %}
