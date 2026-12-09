@@ -7,6 +7,13 @@ Personal data stays on the company machine.
 - Author: Mohamad Syafiq Syazwan Bin Mohamad Salim
 - Capstone 2, "Why is my container held?" (sea freight, Port Klang)
 
+**Languages.** Almost all of the code is **Python**: reading the exports, emails and documents, masking personal
+data, finding the cause and evidence, search with citations, the model calls, tickets, the Telegram worker,
+reminders, the Flask web server and the tests. **HTML** is the page templates in `src/fha/templates/`,
+**CSS** is the interface design (`src/fha/static/app.css`), and a little **JavaScript** (`src/fha/static/app.js`)
+refreshes the pending-ticket count and filters the ticket list. The browser only shows pages; all the work and all
+personal data stay on the server.
+
 ## Problem
 
 Customers (importers and exporters) ask in Telegram why their container is held, or why they were charged
