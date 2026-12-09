@@ -66,7 +66,8 @@ answers are often wrong or late.
 
 ## Demo video
 
-https://github.com/user-attachments/assets/265be4a3-c417-4dce-843a-b6885bb642cb
+https://github.com/user-attachments/assets/fb570f18-e0f6-43e2-9ea3-f2347ce16bfa
+
 
 It shows a customer message on Telegram, the fixed reply to an unlinked chat, the ticket queue, a drafted reply
 with its sources, a citation opening the procedure at the cited page, the hard case with no draft, approval,
